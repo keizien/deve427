@@ -56,4 +56,22 @@ describe('POST /api/orders', () => {
     expect(res.status).toBe(500);
     expect(res.body).toHaveProperty('message', 'Erreur serveur');
   });
+
+  it('POST /api/checkout/polar-sandbox initialise une session sandbox Polar.sh', async () => {
+    const res = await request(app)
+      .post('/api/checkout/polar-sandbox')
+      .send({ amount: 89.99, productName: 'Perceuse Bosch', customerEmail: 'test@example.com' });
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('checkoutUrl');
+    expect(res.body.checkoutUrl).toContain('sandbox.polar.sh');
+    expect(res.body.sandbox).toBe(true);
+  });
+
+  it('POST /api/checkout/polar-sandbox retourne 400 si le montant est invalide', async () => {
+    const res = await request(app)
+      .post('/api/checkout/polar-sandbox')
+      .send({ amount: 0, productName: 'Test' });
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty('message', 'Montant invalide');
+  });
 });
