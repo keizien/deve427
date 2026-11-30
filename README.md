@@ -183,6 +183,26 @@ La base de données PostgreSQL est hébergée sur [Neon](https://neon.tech). Les
 
 ---
 
+## Intégration Paiement Sandbox Polar.sh
+
+Ce projet intègre une passerelle de paiement sandbox **Polar.sh** dans le parcours de commande (`/checkout`).
+
+### Configuration des variables d'environnement
+
+Dans le dossier `backend`, configurez votre fichier `.env` :
+
+```env
+POLAR_API_KEY=polar_sbox_mock_secret_key_here
+POLAR_SANDBOX=true
+```
+
+### Scénario de test sandbox
+
+1. Lancez le backend (`npm start` dans `backend/`) et le frontend (`npm start` dans `frontend/`).
+2. Ajoutez des articles au panier et accédez à la page de validation de commande (`/checkout`).
+3. Sélectionnez l'option **Paiement Sandbox Polar.sh**.
+4. Validez le paiement pour être redirigé vers l'URL de test sandbox Polar.sh ou simuler le retour de succès/annulation (`?payment=success` ou `?payment=cancel`).
+
 ## Sécurité
 
 - Mots de passe hashés avec bcryptjs (10 rounds) — jamais stockés en clair
